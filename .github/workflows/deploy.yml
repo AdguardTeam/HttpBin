@@ -124,7 +124,8 @@ jobs:
     runs-on: team-extensions
     timeout-minutes: 5
     # Slack action only curls an internal endpoint; no token scope needed.
-    permissions: {}
+    permissions:
+      id-token: write
     steps:
       - name: Send Slack success notification
         if: needs.deploy.result == 'success'

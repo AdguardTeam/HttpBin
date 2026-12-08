@@ -95,11 +95,12 @@ CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... \
 
 ## CI/CD
 
-| Workflow     | Trigger         | What it does                                   |
-| ------------ | --------------- | ---------------------------------------------- |
-| `ci.yml`     | pull_request    | Lints, tests, and builds (no deploy)           |
-| `deploy.yml` | manual `workflow_dispatch` on `master` | Builds, deploys (gated by `production` env review), notifies Slack |
-| `mirror.yml` | push to master  | Mirrors code to the public repo                |
+| Workflow                    | Trigger                                | What it does                                                                                                      |
+| --------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`                    | pull_request                           | Lints, tests, and builds (no deploy)                                                                              |
+| `deploy.yml`                | manual `workflow_dispatch` on `master` | Builds, deploys (gated by `production` env review), notifies Slack                                                |
+| `mirror.yml`                | push to master                         | Mirrors code to the public repo                                                                                   |
+| `cleanup-merged-branch.yml` | `pull_request: closed`                 | Deletes the merged PR head branch except `release*`, `hotfix*`, `master`; `delete_branch_on_merge` stays disabled |
 
 ### CI build (ci.yml)
 

@@ -10,8 +10,8 @@ AdGuard-Project-Version: 1
 ## <a href="#scope" id="scope" name="scope">Scope</a>
 
 HttpBin is a public HTTP request and response testing service, a Cloudflare
-Worker port of httpbin.org, available at https://httpbin.agrd.dev/. It sends
-back to each client the data that client sent.
+Worker port of httpbin.org, available at https://httpbin.agrd.dev/. Some
+endpoints send back the data the client sent; none share data between clients.
 
 We assume the operator controls the Cloudflare account and the deployment
 pipeline. We treat both as trusted.
@@ -33,8 +33,8 @@ Please report vulnerabilities through [GitHub Security Advisories][advisories].
 > Please don’t open public issues for security vulnerabilities.
 
 Please attach a minimal reproduction: a `curl` command against
-https://httpbin.agrd.dev/. Tell us what the attacker controls and what they
-need.
+https://httpbin.agrd.dev/, a short script, or local reproduction steps. Tell us
+what the attacker controls and what they need.
 
 ### <a href="#report-email" id="report-email" name="report-email">Email</a>
 
@@ -64,7 +64,7 @@ with the word “vulnerability” in the subject line.
 
 We read every report and reply to each one that describes a concrete,
 reproducible problem. If the report matches the threat model above, we aim for a
-fix in a regular release and credit you in the advisory.
+fix in a regular deployment and credit you in the advisory.
 
 If a similar report has already been submitted, we will inform you about that.
 
